@@ -2,20 +2,46 @@
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>neiye</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#20312c;background:#f7f8f4;font:16px system-ui,sans-serif}header{background:#173c31;color:white;padding:23px clamp(20px,5vw,72px);display:flex;align-items:center;gap:15px}.mark{font-size:30px;color:#cce4af}h1{margin:0;font-size:24px;letter-spacing:.08em}header p{margin:4px 0 0;color:#c3d7cd;font-size:14px}main{max-width:1500px;margin:auto;padding:26px clamp(14px,4vw,58px);display:grid;grid-template-columns:268px minmax(0,1fr);gap:22px}aside,section{background:white;border:1px solid #dbe3db;border-radius:16px;overflow:hidden}aside{padding:18px;align-self:start}h2{font-size:17px;margin:0 0 12px}.preset{display:grid;gap:6px}button,input{font:inherit}button{cursor:pointer;color:inherit;background:white;border:1px solid #dbe3db;border-radius:8px;padding:8px 11px}button:hover:not(:disabled){background:#edf5ea}button:disabled{opacity:.4;cursor:default}.preset button{text-align:left;display:flex;align-items:center;gap:8px;font-size:14px}.preset button span{margin-left:auto;color:#4e645b;font-size:13px}.preset button b{font-weight:550}.chip{width:9px;height:9px;border-radius:3px;background:var(--ink)}form{border-top:1px solid #e0e7df;margin-top:16px;padding-top:16px}.fields{display:flex;gap:8px}.fields label{width:50%;font-size:14px}input{display:block;width:100%;margin-top:4px;border:1px solid #dbe3db;border-radius:7px;padding:8px}.primary{margin-top:10px;width:100%;background:#226047;color:white;border-color:#226047}.primary:hover:not(:disabled){background:#184734}.toolbar,.foot{padding:12px 15px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.toolbar h2{margin:0 auto 0 0}.toolbar button{font-size:14px}.foot{font-size:14px;color:#486057;justify-content:space-between}.board{background:#eaf0e9;line-height:0;border-block:1px solid #dbe3db}svg{width:100%;height:auto;display:block;touch-action:none;user-select:none}.sheet{cursor:grab;outline:none}.sheet:active{cursor:grabbing}.sheet:focus-visible polygon{stroke-width:2.5}.name{display:block;font-size:14px;margin-bottom:10px}.fold{margin:0;padding:12px 15px}.fold h3{font-size:15px;margin:0 0 8px}.fold-row{display:flex;flex-wrap:wrap;align-items:end;gap:8px}.fold-row[hidden]{display:none}.fold label{font-size:14px}.fold input{width:105px}.fold select{display:block;margin-top:4px;padding:8px;border-radius:7px;border:1px solid #dbe3db;background:white;color:inherit;font:inherit}small{font-size:13px;color:#53695f;display:block;margin-top:10px;line-height:1.5}@media(max-width:760px){main{grid-template-columns:minmax(0,1fr);gap:12px;padding-top:12px}section{grid-row:1}.preset{grid-template-columns:repeat(2,1fr)}header{padding-block:15px}}
+
+header{padding-block:13px}header h1{font-size:20px}main{gap:16px;padding-top:18px}
+aside{padding:14px}.preset button{border-color:transparent;background:#f5f7f3}.preset button:hover{background:#e8f1e6}
+.custom{border-top:1px solid #e2e8df;margin-top:12px;padding-top:12px}
+.custom summary{cursor:pointer;font-size:14px}.custom form{margin:0;border:0;padding-top:10px}
+.toolbar,.foot{padding:9px 12px}.toolbar h2{font-size:15px}.foot{font-variant-numeric:tabular-nums}
+.fold{background:#f3f7f1;padding:10px 12px;border-top:1px solid #dbe3db}
+.fold[hidden]{display:none}.fold-row{gap:7px}.fold-row button{font-size:14px}
+.fold-action{background:#226047;color:white;border-color:#226047}.fold-action:hover:not(:disabled){background:#184734}
+
+.sheet-tools{border-top:1px solid #e2e8df;margin-top:12px;padding-top:12px}
+.sheet-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.sheet-actions button{font-size:14px;color:#fff;border-color:transparent}
+.sheet-actions #left,.sheet-actions #right{background:#345f99}
+.sheet-actions #left:hover:not(:disabled),.sheet-actions #right:hover:not(:disabled){background:#284b7b}
+.sheet-actions #fold-toggle{background:#226047}
+.sheet-actions #fold-toggle:hover:not(:disabled),.sheet-actions #fold-toggle[aria-expanded=true]{background:#184734}
+.sheet-actions #remove{background:#a33e3b}
+.sheet-actions #remove:hover:not(:disabled){background:#85312f}
+.sheet-tools .fold{margin-top:8px;border:0;border-radius:8px}
+.sheet-tools .fold-row label{min-width:0;flex:1 1 85px}
+.sheet-tools .fold-row select,.sheet-tools .fold-row input{width:100%}
+
+#crease-preview{pointer-events:none;stroke:#226047;stroke-width:1.5;stroke-dasharray:5 4;vector-effect:non-scaling-stroke}
+#crease-preview[hidden]{display:none}
 </style>
-<header><span class="mark" aria-hidden="true">▱</span><div><h1>neiye</h1><p>手帐内页尺寸对比</p></div></header>
+<header><h1>neiye</h1></header>
 <main>
 <aside><h2>常用尺寸</h2><div class="preset" id="presets"></div>
-<form id="custom"><h2>自定义内页</h2><label class="name">名称<input name="paperName" maxlength="30" placeholder="例如：周计划"></label><div class="fields"><label>宽（mm）<input name="width" type="number" min="1" max="500" step="any" required placeholder="105"></label><label>高（mm）<input name="height" type="number" min="1" max="500" step="any" required placeholder="148"></label></div><button class="primary">＋ 添加内页</button><small>白板为 520 × 520 mm。Personal 与 M5 的尺寸可能因品牌而异。</small></form></aside>
-<section><div class="toolbar"><h2>对比白板</h2><button id="left" title="逆时针旋转 30°">↶ 30°</button><button id="right" title="顺时针旋转 30°">↷ 30°</button><button id="remove">删除选中</button></div>
-<div class="board"><svg id="board" viewBox="0 0 520 520" aria-label="手帐内页对比白板"><defs><linearGradient id="fold-shade"><stop stop-color="#789184"/><stop offset=".23" stop-color="#e2ebe1"/><stop offset="1" stop-color="#fcfdf9"/></linearGradient><pattern id="grid" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M 5 0 H 0 V 5" fill="none" stroke="#a7b9ae" stroke-opacity=".43" stroke-width=".35"/></pattern></defs><rect width="520" height="520" fill="url(#grid)"/><g id="pages"></g></svg></div>
-<div class="foot"><span id="status" aria-live="polite"></span><span><span id="board-zoom">白板 100%</span> · 方格 5 mm · 触控板双指捏合缩放</span></div><form class="fold" id="fold"><h3>折叠内页</h3><div class="fold-row" id="fold-row" hidden><label>白板方向<select name="side"><option value="right">右边</option><option value="left">左边</option><option value="top">上边</option><option value="bottom">下边</option></select></label><label>折入（mm）<input name="depth" type="number" min="0.1" step="any" required></label><button>应用折叠</button><button type="button" id="unfold">撤销上次折叠</button></div><small id="fold-help"></small></form></section>
+<details class="custom"><summary>自定义内页</summary><form id="custom"><label class="name">名称<input name="paperName" maxlength="30" placeholder="例如：周计划"></label><div class="fields"><label>宽（mm）<input name="width" type="number" min="1" max="500" step="any" required placeholder="105"></label><label>高（mm）<input name="height" type="number" min="1" max="500" step="any" required placeholder="148"></label></div><button class="primary">＋ 添加内页</button></form></details><div class="sheet-tools"><div class="sheet-actions" role="group" aria-label="内页操作"><button id="left" title="逆时针旋转 30°">左转 30°</button><button id="right" title="顺时针旋转 30°">右转 30°</button><button id="fold-toggle" aria-expanded="false" aria-controls="fold">折叠</button><button id="remove">删除</button></div><form class="fold" id="fold" hidden><h3 id="fold-title"></h3><div class="fold-row" id="fold-row" hidden><label>从哪边折<select name="side"><option value="right">右边</option><option value="left">左边</option><option value="top">上边</option><option value="bottom">下边</option></select></label><label>距纸边（mm）<input name="depth" type="number" min="0.1" step="any" required></label><button class="fold-action">折叠</button><button type="button" id="unfold">撤销一步</button></div><small id="fold-help"></small></form></div></aside>
+<section><div class="toolbar"><h2>对比白板</h2></div>
+
+<div class="board"><svg id="board" viewBox="0 0 520 520" aria-label="手帐内页对比白板"><defs><linearGradient id="fold-shade"><stop stop-color="#789184"/><stop offset=".23" stop-color="#e2ebe1"/><stop offset="1" stop-color="#fcfdf9"/></linearGradient><pattern id="grid" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M 5 0 H 0 V 5" fill="none" stroke="#a7b9ae" stroke-opacity=".43" stroke-width=".35"/></pattern></defs><rect width="520" height="520" fill="url(#grid)"/><g id="pages"></g><line id="crease-preview" hidden/></svg></div>
+<div class="foot"><span id="status" aria-live="polite"></span><span><span id="board-zoom">白板 100%</span> · 方格 5 mm</span></div></section>
 </main>
 <script>
 const presets = [
   ['A4',210,297,'#377b63'], ['A5',148,210,'#496d9b'],
   ['A6',105,148,'#b87542'], ['A6 Personal',95,171,'#765d98'],
-  ['A7',74,105,'#a24d70'], ['M5',62,105,'#627c37']
+  ['A7',80,120,'#a24d70'], ['M5',74,105,'#627c37']
 ];
 const board = document.querySelector('#board');
 const pages = document.querySelector('#pages');
@@ -25,7 +51,16 @@ const {side,depth} = foldForm.elements;
 const foldRow = document.querySelector('#fold-row');
 const foldHelp = document.querySelector('#fold-help');
 const unfold = document.querySelector('#unfold');
-const controls = [...document.querySelectorAll('.toolbar button')];
+const controls = ['left','right','remove'].map(id=>document.getElementById(id));
+const foldToggle = document.querySelector('#fold-toggle');
+const foldTitle = document.querySelector('#fold-title');
+const creasePreview = document.querySelector('#crease-preview');
+foldToggle.onclick = () => {
+  foldForm.hidden = !foldForm.hidden;
+  foldToggle.setAttribute('aria-expanded',String(!foldForm.hidden));
+  previewCrease();
+  if (!foldForm.hidden) depth.focus();
+};
 const sheets = [];
 let selected, drag;
 const extent = 520;
@@ -50,6 +85,7 @@ function place(sheet,x,y) {
   sheet.x = clamp(x,-left*scale,extent-right*scale);
   sheet.y = clamp(y,-top*scale,extent-bottom*scale);
   sheet.node.setAttribute('transform','translate('+sheet.x+' '+sheet.y+') scale('+scale+')');
+  if (sheet === selected) previewCrease();
 }
 function draw(sheet, layers = sheet.layers, turning = []) {
   sheet.paper.replaceChildren();
@@ -84,6 +120,12 @@ function select(sheet) {
   if (sheet) pages.append(sheet.node);
 
   foldRow.hidden = !sheet;
+  foldToggle.disabled = !sheet;
+  controls.forEach(button=>button.disabled=!sheet);
+  if (!sheet) {
+    foldForm.hidden = true;
+    foldToggle.setAttribute('aria-expanded','false');
+  }
   if (sheet) {
     side.value = sheet.side;
     depth.value = '';
@@ -150,8 +192,40 @@ board.addEventListener('pointerdown', () => { if (!drag) select(undefined); });
 board.addEventListener('pointermove', event => {
   if (drag?.id !== event.pointerId) return;
   const p = point(event);
-  place(drag.sheet,p.x-drag.dx,p.y-drag.dy);
+  moveWithSnap(drag.sheet,p.x-drag.dx,p.y-drag.dy,event.shiftKey);
 });
+function moveWithSnap(sheet,x,y,bypass) {
+  if (bypass) {
+    place(sheet,x,y);
+    return;
+  }
+  const threshold = 7 / Math.hypot(board.getScreenCTM().a,board.getScreenCTM().b);
+  const origin = [x,y];
+  const edges = bounds(sheet.layers).map(pair=>pair.map(value=>value*sheet.scale));
+  const offsets = [0,0];
+  const distances = [threshold,threshold];
+  for (const other of sheets) {
+    if (other === sheet) continue;
+    const target = bounds(other.layers).map((pair,axis)=>
+      pair.map(value=>value*other.scale+[other.x,other.y][axis]));
+    for (let axis=0;axis<2;axis++) {
+      const cross = 1-axis;
+      const [low,high] = edges[cross].map(value=>value+origin[cross]);
+      if (high+threshold<target[cross][0] || low-threshold>target[cross][1]) continue;
+      for (const edge of edges[axis]) {
+        for (const targetEdge of target[axis]) {
+          const offset = targetEdge-edge-origin[axis];
+          const next = origin[axis]+offset;
+          if (Math.abs(offset)>=distances[axis] ||
+              next+edges[axis][0]<-1e-8 || next+edges[axis][1]>extent+1e-8) continue;
+          offsets[axis] = offset;
+          distances[axis] = Math.abs(offset);
+        }
+      }
+    }
+  }
+  place(sheet,x+offsets[0],y+offsets[1]);
+}
 function zoomAt(mouse, factor, sheet) {
   if (drag) return;
   if (sheet) {
@@ -248,13 +322,15 @@ function foldAxis(value) {
 }
 function updateFoldLimit() {
   if (!selected) {
-    foldHelp.textContent = '选中一张内页后即可折叠。';
+    previewCrease();
     return;
   }
   const [low,high] = bounds(selected.layers)[foldAxis(side.value)];
   depth.max = Math.floor((high-low)*selected.scale*500+1e-8)/1000;
   unfold.disabled = !selected.history.length;
-  foldHelp.textContent = '沿白板方向，从当前纸边量起。最多可折入 '+depth.max+' mm，可继续折叠或逐次撤销。';
+  foldTitle.textContent = '折叠 '+selected.name+(selected.history.length ? ' · 已折 '+selected.history.length+' 次' : '');
+  foldHelp.textContent = '方向以白板为准。输入距离后，虚线会标出折痕（最多 '+depth.max+' mm）。';
+  previewCrease();
 }
 function clip(points,axis,crease,sign) {
   const result = [];
@@ -310,7 +386,21 @@ function applyFold(sheet, direction, amount) {
   }
   sheet.animation = requestAnimationFrame(tick);
 }
+function previewCrease() {
+  const amount = depth.valueAsNumber;
+  creasePreview.toggleAttribute('hidden',foldForm.hidden || !selected || !Number.isFinite(amount) || !depth.validity.valid);
+  if (creasePreview.hasAttribute('hidden')) return;
+  const axis = foldAxis(side.value);
+  const fromStart = side.value === 'left' || side.value === 'top';
+  const origin = [selected.x,selected.y];
+  const edges = bounds(selected.layers).map((pair,index)=>pair.map(value=>value*selected.scale+origin[index]));
+  const crease = fromStart ? edges[axis][0]+amount : edges[axis][1]-amount;
+  const [start,end] = edges[1-axis];
+  const coordinates = axis === 0 ? [crease,start,crease,end] : [start,crease,end,crease];
+  ['x1','y1','x2','y2'].forEach((key,index)=>creasePreview.setAttribute(key,coordinates[index]));
+}
 side.addEventListener('change',updateFoldLimit);
+depth.addEventListener('input',previewCrease);
 foldForm.addEventListener('submit',event => {
   event.preventDefault();
   if (selected && depth.validity.valid) applyFold(selected,side.value,depth.valueAsNumber/selected.scale);
